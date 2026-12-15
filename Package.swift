@@ -18,6 +18,10 @@ let package = Package(
 	],
 	dependencies: [
 		.package(
+			url: "https://github.com/pointfreeco/swift-dependencies",
+			from: "1.17.2"
+		),
+		.package(
 			url: "https://github.com/pointfreeco/swift-sharing",
 			from: "2.10.1"
 		),
@@ -26,6 +30,10 @@ let package = Package(
 		.target(
 			name: "SharingKeychain",
 			dependencies: [
+				.product(
+					name: "Dependencies",
+					package: "swift-dependencies"
+				),
 				.product(
 					name: "Sharing",
 					package: "swift-sharing"
